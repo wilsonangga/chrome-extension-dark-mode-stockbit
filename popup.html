@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stockbit Dark Mode</title>
+    <style>
+      :root {
+        --bg: #0d1117;
+        --elev: #161b22;
+        --border: #2a313c;
+        --text: #e6edf3;
+        --dim: #9da7b3;
+        --accent: #2f81f7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        width: 280px;
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 16px 8px;
+      }
+      .header .logo {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        background: linear-gradient(135deg, #2f81f7, #1f6feb);
+        display: grid;
+        place-items: center;
+        font-size: 16px;
+      }
+      .header h1 {
+        font-size: 14px;
+        margin: 0;
+        font-weight: 600;
+      }
+      .header p {
+        margin: 2px 0 0;
+        font-size: 11px;
+        color: var(--dim);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        margin: 8px 12px;
+        background: var(--elev);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+      }
+      .row .label {
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .row .state {
+        font-size: 11px;
+        color: var(--dim);
+        margin-top: 2px;
+      }
+
+      /* toggle switch */
+      .switch {
+        position: relative;
+        width: 46px;
+        height: 26px;
+      }
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        inset: 0;
+        background: #30363d;
+        border-radius: 26px;
+        transition: background 0.2s ease;
+        cursor: pointer;
+      }
+      .slider::before {
+        content: "";
+        position: absolute;
+        height: 20px;
+        width: 20px;
+        left: 3px;
+        top: 3px;
+        background: #fff;
+        border-radius: 50%;
+        transition: transform 0.2s ease;
+      }
+      .switch input:checked + .slider {
+        background: var(--accent);
+      }
+      .switch input:checked + .slider::before {
+        transform: translateX(20px);
+      }
+
+      .footer {
+        padding: 8px 16px 16px;
+        font-size: 10.5px;
+        color: var(--dim);
+        text-align: center;
+      }
+      .footer a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="logo">🌙</div>
+      <div>
+        <h1>Stockbit Dark Mode</h1>
+        <p>Easy on the eyes for late-night charts</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="label">Dark theme</div>
+        <div class="state" id="state">Enabled</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="toggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="footer">
+      Open
+      <a href="https://stockbit.com/" target="_blank" rel="noopener"
+        >stockbit.com</a
+      >
+      to see it in action.
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

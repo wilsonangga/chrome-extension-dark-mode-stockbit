@@ -1,0 +1,78 @@
+/* =====================================================================
+   Stockbit Dark Mode
+   ---------------------------------------------------------------------
+   Stockbit (Next.js + styled-components) hardcodes most text colors
+   (e.g. #333333), so per-element overrides can't reliably catch them.
+   Instead we use the robust "filter invert" technique:
+
+     1. Invert the entire page  -> white surfaces become dark,
+        dark text becomes light.
+     2. hue-rotate(180deg)      -> keeps hues roughly correct so
+        greens stay green and reds stay red.
+     3. Re-invert media (images, video, canvas, SVG charts, iframes,
+        and elements painted with background images) so they look
+        normal again.
+
+   Everything is gated behind html[data-sb-dark="on"], which the
+   content script toggles instantly without a page reload.
+   ===================================================================== */
+
+html[data-sb-dark="on"] {
+  /* Slightly less than full invert + reduced brightness = softer,
+     less glaring dark theme that's easier on the eyes. */
+  background: #ffffff !important;
+  filter: invert(0.92) hue-rotate(180deg) brightness(1.05) contrast(0.95);
+  /* Avoid the browser also auto-darkening form controls (double dark). */
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------
+   Re-invert media so photos, logos, charts and videos render normally.
+   The second filter cancels out the page-level inversion above.
+   --------------------------------------------------------------------- */
+html[data-sb-dark="on"] img,
+html[data-sb-dark="on"] video,
+html[data-sb-dark="on"] canvas,
+html[data-sb-dark="on"] picture,
+html[data-sb-dark="on"] iframe,
+html[data-sb-dark="on"] embed,
+html[data-sb-dark="on"] object,
+html[data-sb-dark="on"] [style*="background-image"],
+html[data-sb-dark="on"] [class*="avatar"],
+html[data-sb-dark="on"] [class*="Avatar"],
+html[data-sb-dark="on"] [class*="logo"],
+html[data-sb-dark="on"] [class*="Logo"],
+html[data-sb-dark="on"] [class*="chart"] canvas,
+html[data-sb-dark="on"] .tradingview-widget-container,
+html[data-sb-dark="on"] [id*="tradingview"] {
+  filter: invert(1) hue-rotate(180deg) brightness(1.05) contrast(1.05);
+}
+
+/* NOTE: inline <svg> icons are intentionally NOT re-inverted. They use
+   `currentColor`, so the page-level inversion already gives them the
+   correct light tint; re-inverting would flip them back to invisible
+   dark-on-dark. */
+
+/* Avatars / logos are often nested images already covered above, but
+   guard against double-inversion on stacked media wrappers. */
+html[data-sb-dark="on"] [style*="background-image"] img,
+html[data-sb-dark="on"] [class*="avatar"] img,
+html[data-sb-dark="on"] [class*="logo"] img {
+  filter: none;
+}
+
+/* ---------------------------------------------------------------------
+   Nicer dark scrollbars (the inversion handles colors, but we still
+   want a comfortable width/shape).
+   --------------------------------------------------------------------- */
+html[data-sb-dark="on"] *::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+html[data-sb-dark="on"] *::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.5);
+  border-radius: 8px;
+}
+html[data-sb-dark="on"] *::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.75);
+}
